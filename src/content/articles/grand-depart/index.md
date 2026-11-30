@@ -76,9 +76,13 @@ Avec nos bâtons de pèlerins, franchement joyeux, nous allions découvrir les s
 À marcher sous la vindicte du soleil, après un, trois, six cycles sélénites, nous avions des visions de ces dernières rondes, des fêtes du renouveau sous la plénitude de la Lune. Nous revoyions le sourire humide logé dans la signature de l’œil d’une amie de l’autre côté du feu. Il faisait nuit blanche et flammes resplendissantes. Il faisait un air de fête, pour ce qui s’achève, comme la tenue finale d’un chant en chœur, apothéose promise au silence. Il était bon de danser sans pudeur, et s’asseoir entre temps pour accuser l’onde de tristesse au fond du ventre, avant de rejaillir dans le quadrille, le pied tout léger et les cheveux renversés. 
 
 Au matin tôt, enfiévrés encore, il avait fallu prendre place sous le dôme de merisier, et sous l’hexagramme, prononcer nos vœux. 
+
 J’aime par évidence et je combats par nécessité. 
+
 Je laisse affleurer ma peur, et je l’expire, chaque fois. 
+
 Quand j’écoute, j’observe, je sens, je me fais muet, immobile, rien qu’un écrin pour l’existant. 
+
 Je ne cesse jamais de partir, je n’oublie jamais de revenir. 
 
 
