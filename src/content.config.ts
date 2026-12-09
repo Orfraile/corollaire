@@ -1,32 +1,30 @@
 import { defineCollection } from 'astro:content';
-import type { SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Le « plan » des informations d'un article, partagé par les articles et les brouillons.
-const schemaArticle = ({ image }: SchemaContext) =>
-  z.object({
-    titre: z.string(),
-    date: z.coerce.date(),
-    type: z.enum(['texte', 'chronique', 'video', 'musique', 'playlist', 'photos']),
-    resume: z.string(),
-    tags: z.array(z.string()).default([]),
-    couverture: image().optional(),
-    couvertureAlt: z.string().default(''),
-    oeuvre: z.string().optional(), // pour les chroniques
-    lien: z.string().optional(), // vidéo, musique, playlist
-    liens: z.array(z.string()).default([]), // plusieurs lecteurs dans un même article
-    photos: z
-      .array(
-        z.object({
-          fichier: image(),
-          legende: z.string().optional(),
-          alt: z.string().optional(),
-        })
-      )
-      .default([]),
-    brouillon: z.boolean().default(false),
-  });
+const schemaArticle = z.object({
+  titre: z.string(),
+  date: z.coerce.date(),
+  type: z.string(), // libre : texte, chronique, poème… (voir src/lib/articles.ts)
+  resume: z.string(),
+  tags: z.array(z.string()).default([]),
+  couverture: z.string().optional(), // nom du fichier image, ex. ./couverture.jpg
+  couvertureAlt: z.string().default(''),
+  oeuvre: z.string().optional(), // pour les chroniques
+  lien: z.string().optional(), // vidéo, musique, playlist
+  liens: z.array(z.string()).default([]), // plusieurs lecteurs dans un même article
+  photos: z
+    .array(
+      z.object({
+        fichier: z.string(), // nom du fichier image, ex. ./photo-1.jpg
+        legende: z.string().optional(),
+        alt: z.string().optional(),
+      })
+    )
+    .default([]),
+  brouillon: z.boolean().default(false),
+});
 
 // Chaque article est un dossier dans src/content/articles/
 // contenant un fichier index.md (le texte) et ses images.

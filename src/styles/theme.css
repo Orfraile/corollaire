@@ -725,3 +725,10 @@ dialog.infolettre-dialogue::backdrop { background: rgba(5, 8, 19, 0.88); }
 .infolettre-dialogue .fenetre-nom { margin: 0; font-size: 1.5rem; color: #fff; }
 .infolettre-cadre { min-height: 4rem; }
 .infolettre-cadre iframe { display: block; width: 100%; border: 0; background: var(--papier); }
+
+
+/* ============================================================
+   Sauts de ligne libres : chaque ligne vide EN PLUS d'une ligne vide
+   simple ajoute une ligne d'espace dans le texte d'un article.
+   ============================================================ */
+.texte .saut { height: 0.75em; }

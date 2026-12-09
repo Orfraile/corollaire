@@ -6,8 +6,9 @@ import Media from '../../components/Media.astro';
 import Galerie from '../../components/Galerie.astro';
 import Fenetre from '../../components/Fenetre.astro';
 import Infolettre from '../../components/Infolettre.astro';
-import { getArticles, typeLabels, formatDate, extensions } from '../../lib/articles';
+import { getArticles, libelleType, formatDate, extensionType } from '../../lib/articles';
 import { url } from '../../lib/url';
+import { trouverImage } from '../../lib/images';
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -18,18 +19,23 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const liens = [d.lien, ...d.liens].filter((l): l is string => Boolean(l));
+// Les photos de la galerie ; une photo introuvable est ignorée (avec un avertissement dans le terminal)
+const photos = d.photos.flatMap((p) => {
+  const fichier = trouverImage(entry.id, p.fichier);
+  return fichier ? [{ ...p, fichier }] : [];
+});
 ---
 
 <Base
   titre={d.titre}
   description={d.resume}
   currentId={entry.id}
-  barreTitre={`${entry.id}.${extensions[d.type]}`}
+  barreTitre={`${entry.id}.${extensionType(d.type)}`}
 >
   <article class="article" data-pagefind-body>
     <header>
       <h1>{d.titre}</h1>
-      <p class="meta">{formatDate(d.date)} · {typeLabels[d.type]}</p>
+      <p class="meta">{formatDate(d.date)} · {libelleType(d.type)}</p>
       {d.oeuvre && <p class="oeuvre"><em>À propos de : {d.oeuvre}</em></p>}
       <TagList tags={d.tags} />
     </header>
@@ -41,9 +47,9 @@ const liens = [d.lien, ...d.liens].filter((l): l is string => Boolean(l));
     </div>
 
     {
-      d.photos.length > 0 && (
+      photos.length > 0 && (
         <div class="galerie">
-          <Galerie photos={d.photos} />
+          <Galerie photos={photos} />
         </div>
       )
     }

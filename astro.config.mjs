@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import remarkSauts from './src/lib/remark-sauts.mjs';
 
 // Adresse du site et dossier de base.
 // Si tu changes de pseudo GitHub, de nom de dépôt ou si tu achètes
@@ -7,4 +8,6 @@ export default defineConfig({
   site: 'https://orfraile.github.io',
   base: '/corollaire',
   trailingSlash: 'always',
+  // Sauts de ligne libres dans les articles (voir src/lib/remark-sauts.mjs)
+  markdown: { remarkPlugins: [remarkSauts] },
 });
