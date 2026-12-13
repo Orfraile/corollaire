@@ -3,12 +3,13 @@ titre: "À propos"
 description: "Qui écrit Corollaire, et pourquoi."
 ---
 
-<!-- TEXTE PROVISOIRE : réécris cette page à ta façon. -->
+Corollaire  
+Espace d’écriture, de jeu et de déploiements 
+Par Orfraile 
 
-Corollaire est le blog d'**Orfraile**.
+Corollaire est une petite couronne de fleurs. Trouves-y des liens multiples, des floraisons, toutes sortes d’enchevêtrements, des poèmes, des points d’interrogation, des mouvements gracieux, des fictions, des essais, des échecs, des bouquets et des fulgurances. 
 
-On y trouve des textes de fiction, des chroniques, des photos, des vidéos et des musiques, publiés sans autre but que de les partager.
 
-Pour recevoir les nouveaux articles, il est possible de s'abonner à la newsletter, ou au flux RSS.
+Pour recevoir les nouveaux articles, tu peux t'abonner à l'infolettre, ou au flux RSS.
 
-Pour écrire à Orfraile, la page [Contact](../contact/) est là.
+Orfraile est volatile mais volubile : tu peux le joindre depuis la page [Contact](../contact/).

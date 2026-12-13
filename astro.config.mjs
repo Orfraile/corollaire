@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import remarkSauts from './src/lib/remark-sauts.mjs';
 
 // Adresse du site et dossier de base.
@@ -8,6 +9,7 @@ export default defineConfig({
   site: 'https://orfraile.github.io',
   base: '/corollaire',
   trailingSlash: 'always',
-  // Sauts de ligne libres dans les articles (voir src/lib/remark-sauts.mjs)
-  markdown: { remarkPlugins: [remarkSauts] },
+  // Sauts de ligne libres dans les articles (voir src/lib/remark-sauts.mjs).
+  // Il faut pour cela le moteur Markdown « unified » (paquet @astrojs/markdown-remark).
+  markdown: { processor: unified({ remarkPlugins: [remarkSauts] }) },
 });
